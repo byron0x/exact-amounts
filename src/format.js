@@ -26,7 +26,9 @@ export function formatAmount(units, decimals, options) {
   // Only the keys options itself lists are read, so nothing it inherits can set an option.
   let given = [];
   if (options !== undefined) {
-    if (options === null || typeof options !== 'object') throw new TypeError('options must be a plain object');
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('options must be a plain object');
+    }
     const prototype = Object.getPrototypeOf(options);
     if (prototype !== null && prototype !== Object.getPrototypeOf({})) {
       throw new TypeError('options must be a plain object');

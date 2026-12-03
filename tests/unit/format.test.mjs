@@ -95,6 +95,7 @@ test('options that are not a plain object are a TypeError (F4)', () => {
   class Options { places = 2; }
   const refused = [
     null, [], [2], () => {}, new Map([['places', 2]]), new Date(0), new Options(), Object.create({}),
+    Object.setPrototypeOf([], null), Object.setPrototypeOf([], Object.prototype),
     Object.create({ places: 2 }), 'places', 2, 2n, true, Symbol('places'), new String('places'),
   ];
   for (const options of refused) assert.throws(() => formatAmount(UNITS, 18, options), TypeError, inspect(options));
